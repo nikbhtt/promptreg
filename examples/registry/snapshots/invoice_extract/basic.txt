@@ -1,0 +1,12 @@
+Extract these fields from the invoice and answer with one JSON object only:
+- invoice_number
+- invoice_date
+- total
+- currency
+Use null for a field that is not in the text. Do not guess.
+
+Invoice:
+INVOICE INV-2291
+Date: 03/11/2026
+Widgets x 4 ... 1,200.00
+Total due: 1,200.00

@@ -1,0 +1,10 @@
+Extract these fields from the invoice and answer with one JSON object only:
+- invoice_number
+- total
+- currency
+Use null for a field that is not in the text. Do not guess.
+If no currency is written, assume INR.
+
+Invoice:
+Bill no. 88/2026
+Amount payable: 18,500
