@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptreg"
+version = "0.1.0"
+description = "Versioned prompt templates with variable schema checks, golden snapshots and diff reports for CI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+dependencies = ["jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+promptreg = "promptreg.cli:main"
+
+[tool.setuptools]
+packages = ["promptreg"]
