@@ -1,0 +1,12 @@
+{#- meta {"description": "Draft a reply to a customer support ticket",
+  "max_tokens": 400,
+  "variables": {
+    "customer_name": {"type": "str", "max_length": 80},
+    "ticket_text": {"type": "str", "max_length": 4000},
+    "product": {"type": "str"}
+  }} -#}
+You are a support agent for {{ product }}.
+Write a short, polite reply to {{ customer_name }} about the ticket below.
+
+Ticket:
+{{ ticket_text }}
