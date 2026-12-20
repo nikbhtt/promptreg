@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Example registry is clean
+        run: |
+          promptreg --root examples/registry lint
+          promptreg --root examples/registry check
+      - name: An edited release must fail the check
+        run: |
+          sed -i 's/Do not guess./Guess if unsure./' examples/registry/prompts/invoice_extract/v1.j2
+          set +e; promptreg --root examples/registry check --report report.md; code=$?; set -e
+          test "$code" = "1"
+          grep -q "edited after release" report.md
