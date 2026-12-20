@@ -1,0 +1,18 @@
+{#- meta {"description": "Extract invoice fields as JSON",
+  "max_tokens": 1200,
+  "variables": {
+    "invoice_text": {"type": "str", "max_length": 4000},
+    "fields": {"type": "list"},
+    "currency_hint": {"type": "str", "required": false}
+  }} -#}
+Extract these fields from the invoice and answer with one JSON object only:
+{% for f in fields %}
+- {{ f }}
+{% endfor %}
+Use null for a field that is not in the text. Do not guess.
+{% if currency_hint is defined %}
+If no currency is written, assume {{ currency_hint }}.
+{% endif %}
+
+Invoice:
+{{ invoice_text }}
